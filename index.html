@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Atlas Bleed Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="atlas.js"></script>
+<script defer src="png.js"></script>
+<script defer src="job.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="logo"><svg viewBox="0 0 36 36" width="36" height="36" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="15" height="15" rx="3"/><rect x="1" y="20" width="15" height="15" rx="3"/><rect x="20" y="20" width="15" height="15" rx="3"/><path d="m27 0 2.6 5.4L35 8l-5.4 2.6L27 16l-2.6-5.4L19 8l5.4-2.6z"/></svg>
+  <h1>Atlas Bleed Lab</h1></div>
+  <div class="right"><span class="offline" data-zh="仅在本机处理">Local processing</span><button id="lang" lang="zh-CN">中文</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+ <p data-zh="检查序列帧图集的边缘串色，导出带扩边的 PNG 和配套 UV。">Check a flipbook for mip bleed. Export a padded PNG and matching UVs.</p>
+ <button class="quiet" id="reset" data-zh="↺  还原示例">↺  Reset demo</button>
+ </div>
+ <div class="work">
+ <section class="panel configure">
+  <h2 data-zh="输入图集">Source sheet</h2>
+  <input type="file" id="file" accept=".png,image/png" hidden>
+  <button id="pick"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+   <span data-zh="打开或拖入 PNG">Open or drop a PNG</span>
+  </button>
+  <div id="source"></div>
+  <p class="small hint" data-zh="使用等宽等高的紧密排列原图，不要带间距。">Use a tight grid of equal frames with no existing padding.</p>
+  <div class="fields">
+   <label><span data-zh="列数">Columns</span><input type="number" id="cols" min="1" max="128" step="1" value="2"></label>
+   <label><span data-zh="行数">Rows</span><input type="number" id="rows" min="1" max="128" step="1" value="2"></label>
+   <label><span data-zh="最高 Mip">Last mip</span><input type="number" id="last" min="0" max="8" step="1" value="3"></label>
+   <label><span data-zh="试用扩边 (px)">Guard (px)</span><input type="number" id="guard" min="0" max="2048" step="1" value="4"></label>
+  </div>
+  <fieldset><legend data-zh="UV 采样范围">UV endpoints</legend>
+   <div class="switch">
+    <button id="centers" aria-pressed="true" data-zh="像素中心">Centres</button>
+    <button id="edges" aria-pressed="false" data-zh="整帧边缘">Edges</button>
+   </div>
+  </fieldset>
+  <p class="small" id="modeNote"></p>
+  <p role="alert" id="error" hidden></p>
+ </section>
+ <section class="panel stage">
+  <div class="line"><h2 data-zh="图集预览">Sheet preview</h2>
+   <div class="switch narrow">
+    <button id="before" aria-pressed="true" data-zh="试排">Trial</button>
+    <button id="after" aria-pressed="false" data-zh="导出">Export</button>
+   </div>
+  </div>
+  <div id="visual"><canvas id="canvas" width="840" height="790" aria-label="Frame grid"></canvas></div>
+  <div class="line legend"><span><i></i><span data-zh="每帧内容区">Frame bounds</span></span><span id="location"><i></i><span data-zh="采样点">Sample</span></span><b id="dims"></b></div>
+ </section>
+ <section class="panel result">
+  <div class="line"><h2 data-zh="相邻帧权重">Neighbour weight</h2><span id="status" class="badge"></span></div>
+  <div id="number" aria-live="polite">—</div>
+  <p class="small" id="explain"></p>
+  <div class="divider"></div>
+  <h2 data-zh="像素对齐方案">Aligned layout</h2>
+  <dl>
+   <dt data-zh="图集尺寸">Sheet size</dt><dd id="outSize"></dd>
+   <dt data-zh="单格步长">Cell pitch</dt><dd id="pitch"></dd>
+   <dt data-zh="扩边 左 · 右 · 上 · 下">Guard L · R · T · B</dt><dd id="pad"></dd>
+   <dt data-zh="相邻帧权重">Neighbour weight</dt><dd id="fixedNumber"></dd>
+  </dl>
+  <label class="pot"><input type="checkbox" id="pot"><span data-zh="导出为 2 的幂次尺寸">Power-of-two export</span></label>
+  <div class="small" id="cost" hidden></div>
+  <div class="actions">
+   <button id="save" class="primary" disabled data-zh="↓  导出扩边 PNG">↓  Export padded PNG</button>
+   <button id="uv" disabled data-zh="↓  下载 UV 与报告 JSON">↓  UVs + report JSON</button>
+  </div>
+ </section>
+ </div>
+ <section class="panel inspect">
+  <div class="line"><h2 data-zh="逐级检查试排">Inspect the trial</h2><span class="small" data-zh="选择一级查看滤波细节">Select a mip to see its footprint</span></div>
+  <div id="chain"></div>
+  <div id="inspect" aria-live="polite"></div>
+ </section>
+ <details class="foot">
+  <summary data-zh="适用范围、输入限制与 UV 用法">What this measures, file limits &amp; UV usage</summary>
+  <p data-zh="权重指采样中来自其他帧的比例，不代表肉眼看到的颜色误差。计算假设整张图逐级 2×2 盒式降采样、双线性过滤、外边缘钳制。遇到无法等分的尺寸会停止推断。只对所选级别范围有效。">The percentage is a filter weight, not a colour difference. The model assumes whole-sheet 2×2 box mips, bilinear filtering and clamped outer edges. Uneven reductions are unknown. The bound only covers your selected levels.</p>
+  <p data-zh="使用 8 位、非隔行、没有 ICC 配置的静态 PNG，最大 80 MiB。输入和输出每边不超过 8192，合计不超过 16777216 像素。以左上角为原点逐行读取 frames[].uv，按 (u0,v0,u1,v1) 重新映射。请确认导入器没有缩放或重新打包。">Use a static, non-interlaced 8-bit PNG up to 80 MiB without an ICC profile. Both input and output are limited to 8192 per side and 16,777,216 pixels. Remap each frame using frames[].uv as (u0,v0,u1,v1), left to right, top to bottom. Check that the importer keeps the exported geometry.</p>
+  <p data-zh="2 的幂次模式要求行数和列数都是 2 的幂次，会加宽扩边以适配部分导入器。请核对实际的 Mip 生成设置，并单独将两个方向的寻址方式设为钳制。">Power-of-two export increases the margin where necessary. It requires power-of-two row and column counts. Verify mip generation and set both address modes to clamp in the target engine.</p>
+  <p data-zh="扩边会复制 RGBA 字节，包括完全透明像素的 RGB。画布仅供预览。色彩空间、透明边缘、压缩、各向异性和引擎专用 Mip 滤波需要另测。">Extrusion copies all RGBA bytes, including RGB under zero alpha. The canvas is a preview only. Check colour space, alpha fringes, compression, anisotropy and engine-specific mip filters separately.</p>
+ </details>
+ <noscript>Enable JavaScript for the local analyser.</noscript>
+</main>
+</body>
+</html>

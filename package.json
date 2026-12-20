@@ -1,0 +1,22 @@
+{
+  "name": "atlas-bleed-lab",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Offline flipbook atlas filtering diagnostics, edge extrusion and a replayable Knolo knowledge pack.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "pack:build": "node replay/build.mjs",
+    "pack:verify": "node replay/check.mjs",
+    "pack:replay": "node replay/check.mjs --rebuild"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/core": "6.2.4"
+  }
+}

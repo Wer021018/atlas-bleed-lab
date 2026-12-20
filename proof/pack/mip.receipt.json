@@ -1,0 +1,120 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "42e08b8da94839385c1e7d83e150daa71848fce16ffe75710c0810b47e4453c5",
+    "stateRoot": "sha256-84a6ad8438a57928b089a5c4ad442382777543dda6f2030b3856da88ce08add9"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_bec0417748ea44df8b879f57",
+    "createdAt": "2026-12-20T13:02:29.161Z",
+    "imageId": "skills",
+    "byteSha256": "42e08b8da94839385c1e7d83e150daa71848fce16ffe75710c0810b47e4453c5",
+    "stateRoot": "sha256-84a6ad8438a57928b089a5c4ad442382777543dda6f2030b3856da88ce08add9",
+    "query": "four guard pixels still bleed third mip",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 7,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-84a6ad8438a57928b089a5c4ad442382777543dda6f2030b3856da88ce08add9",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "four",
+              "phrase": false
+            },
+            {
+              "text": "guard",
+              "phrase": false
+            },
+            {
+              "text": "pixels",
+              "phrase": false
+            },
+            {
+              "text": "still",
+              "phrase": false
+            },
+            {
+              "text": "bleed",
+              "phrase": false
+            },
+            {
+              "text": "third",
+              "phrase": false
+            },
+            {
+              "text": "mip",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-0cb4adab0f6bda87a1dba3576ea69a64df9401863ea30780ec571e22b6d46cd1",
+      "hits": [
+        {
+          "objectId": "sha256-466a0e4fb9d8214c46f9570b42c4a8dfe26787109ac3321a9fa44c47b1f5335b",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-988a13bcdd5ea5541c767ceb5e471bd7acd3532c0e8a1a1cca0fe489751ab124"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-84a6ad8438a57928b089a5c4ad442382777543dda6f2030b3856da88ce08add9",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-0cb4adab0f6bda87a1dba3576ea69a64df9401863ea30780ec571e22b6d46cd1",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-466a0e4fb9d8214c46f9570b42c4a8dfe26787109ac3321a9fa44c47b1f5335b",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-3a5c5df401b11beefc761596872ab2bbbde1e044cb391b1738c61c63aec9a60f"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-466a0e4fb9d8214c46f9570b42c4a8dfe26787109ac3321a9fa44c47b1f5335b",
+        "start": 0,
+        "end": 1318
+      }
+    ]
+  }
+}

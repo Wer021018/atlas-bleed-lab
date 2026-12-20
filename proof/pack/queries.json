@@ -1,0 +1,32 @@
+[
+  {
+    "query": "four guard pixels still bleed third mip",
+    "note": "guard-phase",
+    "objectId": "sha256-466a0e4fb9d8214c46f9570b42c4a8dfe26787109ac3321a9fa44c47b1f5335b"
+  },
+  {
+    "query": "Unreal imported texture settings",
+    "note": "import-contract",
+    "objectId": "sha256-6386d7257369aeb04f2e91eae8c191940b947b078589336a31f0eedaccfd290b"
+  },
+  {
+    "query": "uneven odd reduction unknown",
+    "note": "odd-reduction",
+    "objectId": "sha256-47826979bc0e990e2b112cb4228d31799f5d776114306e3c8f93bb3d5395a8ed"
+  },
+  {
+    "query": "repair extrusion spare texels",
+    "note": "layout-repair",
+    "objectId": "sha256-e95ce5293fa5a74a1a13e5c0d54cb6660be7196a5d612055747b842f9c1bf251"
+  },
+  {
+    "query": "base seam exact shared edge",
+    "note": "uv-seam",
+    "objectId": "sha256-a59195bbf95c768d3d09ba4e9604c7c52563d0e97c7db739a8fb8754c82b271b"
+  },
+  {
+    "query": "transparent fringe magenta",
+    "note": "alpha-triage",
+    "objectId": "sha256-6cbac73af12adfde32cc2b036cdfe3d8dcd024f03b9635f6a2c76db7b10a5717"
+  }
+]

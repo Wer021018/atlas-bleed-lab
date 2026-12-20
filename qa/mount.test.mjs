@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, rm, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pack,root } from '../replay/pack.mjs';
+import { run, questions } from '../replay/session.mjs';
+
+test('real stdio resolves six different notes; portable evidence omits private locations', async t=>{
+  await mkdir(join(root,'.scratch'),{recursive:true});
+  const dir=await mkdtemp(join(root,'.scratch','consumer case '));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const release=await pack(join(dir,'publisher'));
+  const outcome=await run(release,join(dir,'consumer'));
+  assert.equal(outcome.hits.length,6);
+  assert.deepEqual(outcome.hits.map(h=>h.note),questions.map(q=>q.note));
+  assert.equal(new Set(outcome.hits.map(h=>h.objectId)).size,6);
+  const text=await readFile(outcome.bundle,'utf8');
+  assert(!text.includes(dir) && !text.includes('consumer case '));
+  assert(!text.includes('file:/'));
+  assert(!text.includes('recordDigest'));
+  const receipt=JSON.parse(text);
+  assert.deepEqual(receipt.redacted,{caller:true});
+  assert.equal(typeof outcome.verify,'string');
+  assert.equal(JSON.parse(outcome.cite).version,'knolo-verified-answer-v1');
+  const verified=JSON.parse(outcome.verify);
+  assert(verified.ok && verified.redactedCaller);
+  assert.equal(verified.integrity,'record-and-replay');
+  assert.equal(verified.decision,'allow');
+  assert.equal(verified.principal,'box:reader');
+  const citation=JSON.parse(outcome.cite);
+  assert.equal(citation.pack.stateRoot,release.pin.stateRoot);
+  assert.equal(citation.pack.byteSha256,release.pin.sha256);
+  assert.equal(receipt.receipt.query,questions[0].query);
+  assert.equal(receipt.receipt.returned[0].objectId,outcome.hits[0].objectId);
+});

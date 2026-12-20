@@ -1,0 +1,66 @@
+{
+  "engine": "5.6.1",
+  "results": {
+    "T_Aligned": {
+      "class": "Texture2D",
+      "compression": "TC_DEFAULT",
+      "imported": [
+        144,
+        144
+      ],
+      "mipSetting": "TMGS_NO_MIPMAPS",
+      "srgb": true,
+      "uAddress": "TA_WRAP",
+      "vAddress": "TA_WRAP"
+    },
+    "T_Orbit": {
+      "class": "Texture2D",
+      "compression": "TC_DEFAULT",
+      "imported": [
+        120,
+        120
+      ],
+      "mipSetting": "TMGS_NO_MIPMAPS",
+      "srgb": true,
+      "uAddress": "TA_WRAP",
+      "vAddress": "TA_WRAP"
+    },
+    "T_PotAligned": {
+      "class": "Texture2D",
+      "compression": "TC_DEFAULT",
+      "imported": [
+        256,
+        256
+      ],
+      "mipSetting": "TMGS_FROM_TEXTURE_GROUP",
+      "srgb": true,
+      "uAddress": "TA_WRAP",
+      "vAddress": "TA_WRAP"
+    },
+    "T_PotTrial": {
+      "class": "Texture2D",
+      "compression": "TC_DEFAULT",
+      "imported": [
+        128,
+        128
+      ],
+      "mipSetting": "TMGS_FROM_TEXTURE_GROUP",
+      "srgb": true,
+      "uAddress": "TA_WRAP",
+      "vAddress": "TA_WRAP"
+    },
+    "T_Trial": {
+      "class": "Texture2D",
+      "compression": "TC_DEFAULT",
+      "imported": [
+        136,
+        136
+      ],
+      "mipSetting": "TMGS_NO_MIPMAPS",
+      "srgb": true,
+      "uAddress": "TA_WRAP",
+      "vAddress": "TA_WRAP"
+    }
+  },
+  "scope": "Editor import of synthetic PNGs. No cooking, draw call or mip count measured."
+}
